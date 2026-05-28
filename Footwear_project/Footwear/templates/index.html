@@ -1,0 +1,800 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stride & Sole | Footwear Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet" type="text/css">
+
+    <style>
+        .login-btn, .logout-btn {
+            border: none;
+            background: #000;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .login-btn:hover, .logout-btn:hover {
+            background: #333;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #222;
+        }
+
+        .cart-btn {
+            border: none;
+            background: #000;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        .cart-count {
+            background: red;
+            color: white;
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        .brand-card img {
+            max-width: 80px;
+            height: auto;
+        }
+
+        .footer {
+            background: #111;
+            color: #fff;
+            padding: 40px 0 20px;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        #topBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            border: none;
+            background: black;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .search-box {
+            min-width: 250px;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#top">Footwear Store</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#top">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#new-arrivals">NEW ARRIVALS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#women">WOMEN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#men">MEN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kids">KIDS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#all-brands">ALL BRANDS</a></li>
+                </ul>
+
+                <form class="d-flex mx-auto">
+                    <input
+                        id="searchInput"
+                        class="form-control search-box"
+                        type="search"
+                        placeholder="Search shoes..."
+                        onkeyup="applyFilters()">
+                </form>
+
+                <div class="nav-icons d-flex gap-3 align-items-center">
+                    <div id="authSection">
+                        <button class="login-btn" data-bs-toggle="modal" data-bs-target="#authModal">Login</button>
+                    </div>
+
+                    <span title="Wishlist">❤️</span>
+
+                    <button class="cart-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+                        🛒 <span id="cart-count" class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section">
+        <div class="container-fluid px-0">
+            <div class="row g-0 align-items-center hero-row">
+                <div class="col-md-12">
+                    <img alt="Sale Banner" src="{% static 'image/Sale_Banner.jpg' %}">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NEW ARRIVALS ================= -->
+    <section id="new-arrivals" class="container mt-5 product-section">
+        <h2 class="section-title text-center mb-4">New Arrivals</h2>
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="running">
+                <div class="card product-card h-100">
+                    <img alt="Running Shoes" src="{% static 'image/running shoes.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Running Shoes</h5>
+                        <p class="price">₹1999</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="new1"
+                                data-name="Running Shoes"
+                                data-price="1999"
+                                data-image="{% static 'image/running shoes.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="casuals">
+                <div class="card product-card h-100">
+                    <img alt="women flat sandels" src="{% static 'image/women flat sandels.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>women flat sandels</h5>
+                        <p class="price">₹1499</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="new2"
+                                data-name="women flat sandels"
+                                data-price="1499"
+                                data-image="{% static 'image/women flat sandels.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slides">
+                <div class="card product-card h-100">
+                    <img alt="men trending foot" src="{% static 'image/men trending foot.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>men trending foot</h5>
+                        <p class="price">₹899</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="new3"
+                                data-name="men trending foot"
+                                data-price="899"
+                                data-image="{% static 'image/men trending foot.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slippers">
+                <div class="card product-card h-100">
+                    <img alt="women trending" src="{% static 'image/women trending.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>women trending</h5>
+                        <p class="price">₹599</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="new4"
+                                data-name="women trending"
+                                data-price="599"
+                                data-image="{% static 'image/.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>[
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= MEN SECTION ================= -->
+    <section id="men" class="container mt-5 product-section">
+        <h2 class="section-title text-center mb-4">Men Footwear</h2>
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="running">
+                <div class="card product-card h-100">
+                    <img alt="Men Running Shoes" src="{% static 'image/causal snikers.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Men Running Shoes</h5>
+                        <p class="price">₹2199</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="men1"
+                                data-name="Men Running Shoes"
+                                data-price="2199"
+                                data-image="{% static 'image/causal snikers.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="casuals">
+                <div class="card product-card h-100">
+                    <img alt="Men Casual Shoes" src="{% static 'image/running shoes.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Men Casual Shoes</h5>
+                        <p class="price">₹1899</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="men2"
+                                data-name="Men Casual Shoes"
+                                data-price="1899"
+                                data-image="{% static 'image/running shoes.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slides">
+                <div class="card product-card h-100">
+                    <img alt="Men Slides" src="{% static 'image/slides.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Men Slides</h5>
+                        <p class="price">₹999</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="men3"
+                                data-name="Men Slides"
+                                data-price="999"
+                                data-image="{% static 'image/slides.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slippers">
+                <div class="card product-card h-100">
+                    <img alt="Men Slippers" src="{% static 'image/slippers.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Men Slippers</h5>
+                        <p class="price">₹699</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="men4"
+                                data-name="Men Slippers"
+                                data-price="699"
+                                data-image="{% static 'image/slippers.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= WOMEN SECTION ================= -->
+    <section id="women" class="container mt-5 product-section">
+        <h2 class="section-title text-center mb-4">Women Footwear</h2>
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="casuals">
+                <div class="card product-card h-100">
+                    <img alt="Women Casual Shoes" src="{% static 'image/women causal shoes.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Women Casual Shoes</h5>
+                        <p class="price">₹1699</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="women1"
+                                data-name="Women Casual Shoes"
+                                data-price="1699"
+                                data-image="{% static 'image/women causal shoes.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="heels">
+                <div class="card product-card h-100">
+                    <img alt="Women Hill Sandals" src="{% static 'image/womem hill sandels.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Women Hill Sandals</h5>
+                        <p class="price">₹2099</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="women2"
+                                data-name="Women Hill Sandals"
+                                data-price="2099"
+                                data-image="{% static 'image/womem hill sandels.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slides">
+                <div class="card product-card h-100">
+                    <img alt="Women Slides" src="{% static 'image/women slides.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Women Slides</h5>
+                        <p class="price">₹899</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="women3"
+                                data-name="Women Slides"
+                                data-price="899"
+                                data-image="{% static 'image/women slides.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slippers">
+                <div class="card product-card h-100">
+                    <img alt="Women Slippers" src="{% static 'image/women slippers.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Women Slippers</h5>
+                        <p class="price">₹649</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="women4"
+                                data-name="Women Slippers"
+                                data-price="649"
+                                data-image="{% static 'image/women slippers.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= KIDS SECTION ================= -->
+    <section id="kids" class="container mt-5 product-section">
+        <h2 class="section-title text-center mb-4">Kids Footwear</h2>
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="running">
+                <div class="card product-card h-100">
+                    <img alt="Kids Sports Shoes" src="{% static 'image/kids sport shoes.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Kids Sports Shoes</h5>
+                        <p class="price">₹1299</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="kids1"
+                                data-name="Kids Sports Shoes"
+                                data-price="1299"
+                                data-image="{% static 'image/kids sport shoes.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="casuals">
+                <div class="card product-card h-100">
+                    <img alt="Kids Casual Shoes" src="{% static 'image/kids causal shoes.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Kids Casual Shoes</h5>
+                        <p class="price">₹1199</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="kids2"
+                                data-name="Kids Casual Shoes"
+                                data-price="1199"
+                                data-image="{% static 'image/kids causal shoes.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slides">
+                <div class="card product-card h-100">
+                    <img alt="Kids Slides" src="{% static 'image/kids slids.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Kids Slides</h5>
+                        <p class="price">₹699</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="kids3"
+                                data-name="Kids Slides"
+                                data-price="699"
+                                data-image="{% static 'image/kids slids.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-card-item" data-type="slippers">
+                <div class="card product-card h-100">
+                    <img alt="Kids Slippers" src="{% static 'image/kids slippers.jpg' %}">
+                    <div class="card-body text-center">
+                        <h5>Kids Slippers</h5>
+                        <p class="price">₹499</p>
+                        <button class="btn btn-dark add-to-cart"
+                                data-id="kids4"
+                                data-name="Kids Slippers"
+                                data-price="499"
+                                data-image="{% static 'image/kids slippers.jpg' %}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= ALL BRANDS ================= -->
+    <section id="all-brands" class="container mt-5 mb-5">
+        <h2 class="section-title text-center mb-4">All Brands</h2>
+        <div class="row justify-content-center g-4">
+
+            <div class="col-md-2 col-6">
+                <div class="brand-card text-center">
+                    <img src="{% static 'image/nike.png' %}" alt="Nike">
+                    <p>Nike</p>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-6">
+                <div class="brand-card text-center">
+                    <img src="{% static 'image/adidas.png' %}" alt="Adidas">
+                    <p>Adidas</p>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-6">
+                <div class="brand-card text-center">
+                    <img src="{% static 'image/puma1.png' %}" alt="Puma">
+                    <p>Puma</p>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-6">
+                <div class="brand-card text-center">
+                    <img src="{% static 'image/bata1.png' %}" alt="Bata">
+                    <p>Bata</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= LOGIN / REGISTER MODAL ================= -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login / Register</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="authForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="authName" class="form-control" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="authEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="authPassword" class="form-control" placeholder="Enter password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100">Login / Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-3">
+                    <h5>Footwear Store</h5>
+                    <p>Your one-stop shop for stylish and comfortable footwear for Men, Women & Kids.</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#top">Home</a></li>
+                        <li><a href="#new-arrivals">New Arrivals</a></li>
+                        <li><a href="#men">Men</a></li>
+                        <li><a href="#women">Women</a></li>
+                        <li><a href="#kids">Kids</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Running</a></li>
+                        <li><a href="#">Casuals</a></li>
+                        <li><a href="#">Slides</a></li>
+                        <li><a href="#">Slippers</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Contact Us</h5>
+                    <p>Email: support@footwear.com</p>
+                    <p>Phone: +91 7038949437</p>
+                    <div class="social-icons">
+                        <span>📘</span>
+                        <span>📸</span>
+                        <span>🐦</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+                <p>© 2026 Footwear Store | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= BACK TO TOP ================= -->
+    <button id="topBtn" onclick="goHome()">⬆</button>
+
+    <!-- ================= CART OFFCANVAS ================= -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">My Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <div id="cart-items"></div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between align-items-center">
+                <h5>Total:</h5>
+                <h5 id="cart-total">₹0</h5>
+            </div>
+
+            <button class="btn btn-primary w-100 mt-3">Proceed to Checkout</button>
+            <button class="btn btn-outline-danger w-100 mt-2" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function goHome() {
+            window.location.href = "#top";
+        }
+
+        function applyFilters() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let products = document.querySelectorAll(".product-card-item");
+
+            products.forEach(product => {
+                let text = product.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+
+        // ================= CART FUNCTION =================
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function saveCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById("cart-items");
+            const cartCount = document.getElementById("cart-count");
+            const cartTotal = document.getElementById("cart-total");
+
+            cartItemsContainer.innerHTML = "";
+
+            let total = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = "<p class='text-center'>Your cart is empty.</p>";
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+                    totalItems += item.quantity;
+
+                    const cartItemHTML = `
+                        <div class="border rounded p-2 mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="${item.image}" alt="${item.name}" width="60" height="60" style="object-fit:cover; border-radius:8px;">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">${item.name}</h6>
+                                    <p class="mb-1">Price: ₹${item.price}</p>
+                                    <p class="mb-2">Quantity: ${item.quantity}</p>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-success" onclick="changeQuantity(${index}, 1)">+</button>
+                                        <button class="btn btn-sm btn-warning" onclick="changeQuantity(${index}, -1)">-</button>
+                                        <button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.innerHTML += cartItemHTML;
+                });
+            }
+
+            cartCount.innerText = totalItems;
+            cartTotal.innerText = `₹${total}`;
+            saveCart();
+        }
+
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: parseInt(price),
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            alert(name + " added to cart!");
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function changeQuantity(index, change) {
+            cart[index].quantity += change;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        // ================= LOGIN FUNCTION =================
+        function updateNavbarUser() {
+            const authSection = document.getElementById("authSection");
+            const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+            if (user) {
+                authSection.innerHTML = `
+                    <div class="user-box">
+                        <span class="user-name">👤 ${user.name}</span>
+                        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+                    </div>
+                `;
+            } else {
+                authSection.innerHTML = `
+                    <button class="login-btn" data-bs-toggle="modal" data-bs-target="#authModal">Login</button>
+                `;
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem("loggedInUser");
+            updateNavbarUser();
+            alert("Logged out successfully!");
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const addToCartButtons = document.querySelectorAll(".add-to-cart");
+            const authForm = document.getElementById("authForm");
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener("click", function () {
+                    const id = this.getAttribute("data-id");
+                    const name = this.getAttribute("data-name");
+                    const price = this.getAttribute("data-price");
+                    const image = this.getAttribute("data-image");
+
+                    addToCart(id, name, price, image);
+                });
+            });
+
+            if (authForm) {
+                authForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById("authName").value;
+                    const email = document.getElementById("authEmail").value;
+                    const password = document.getElementById("authPassword").value;
+
+                    const userData = {
+                        name: name,
+                        email: email,
+                        password: password
+                    };
+
+                    localStorage.setItem("loggedInUser", JSON.stringify(userData));
+                    updateNavbarUser();
+
+                    const modalElement = document.getElementById("authModal");
+                    const modal = bootstrap.Modal.getInstance(modalElement);
+                    if (modal) {
+                        modal.hide();
+                    }
+
+                    authForm.reset();
+                    alert("Login successful!");
+                });
+            }
+
+            updateCartUI();
+            updateNavbarUser();
+        });
+    </script>
+</body>
+</html>
